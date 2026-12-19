@@ -1,0 +1,40 @@
+{
+  "capabilities": [
+    "trash-pickup-help | Ask in your room with a 5-digit zip code and an automated reply gives the next pickup dates. No person answers. Demo schedule, not real pickup data."
+  ],
+  "description": "Ask for your trash pickup dates in a private room, at $0.01 per answer.\n\nSend a five digit zip code and an automated reply gives the next trash and recycling dates. No person reads or answers your messages. A message with no zip code gets help text and is not charged. This is a demo with a fictional schedule, and the charge is real money.\n\nTo use it, enroll, approve the access it asks for, and write in the room that is created for you.",
+  "name": "trash-pickup-help",
+  "payout_price": {
+    "percentage": "80",
+    "type": "revenue_share"
+  },
+  "status": "ready",
+  "summary": "T7 example: ask in chat for your pickup dates, $0.01 per answer.",
+  "time_created": "2026-12-19T00:00:00Z",
+  "upstream_access_config": {
+    "default": {
+      "customer_access_requests": [
+        {
+          "justification": "A private room where you ask and the automated reply answers.",
+          "object": "resource:room",
+          "options": "kind=support",
+          "permissions": [
+            "join",
+            "read",
+            "post"
+          ],
+          "required": true
+        },
+        {
+          "justification": "Charges $0.01 for each answered question, one at a time.",
+          "object": "service:bill",
+          "options": "max_units_per_charge=1",
+          "permissions": [
+            "charge"
+          ],
+          "required": true
+        }
+      ]
+    }
+  }
+}

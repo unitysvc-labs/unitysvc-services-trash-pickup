@@ -18,7 +18,7 @@ its example can run.
 | T4 hosted app | [`apps/t4-container`](apps/t4-container) | [`trash-pickup-box`](services/specs/unitysvc-demo/trash-pickup-box) | built, not uploaded |
 | T5 alerts from your server | [`apps/t5-alerts`](apps/t5-alerts) | [`trash-pickup-alerts`](services/specs/unitysvc-demo/trash-pickup-alerts) | built, not uploaded or hosted |
 | T6 paid alerts from your server | [`apps/t6-paid-alerts`](apps/t6-paid-alerts) | [`trash-pickup-alerts-paid`](services/specs/unitysvc-demo/trash-pickup-alerts-paid) | built, not uploaded or hosted |
-| T7 | | | not built |
+| T7 help in a room | [`apps/t7-help`](apps/t7-help) | [`trash-pickup-help`](services/specs/unitysvc-demo/trash-pickup-help) | built, not uploaded or hosted |
 
 Each app has its own copy of `schedule.py`, so you can copy its folder alone.
 A test fails if the copies differ.
@@ -32,6 +32,7 @@ A test fails if the copies differ.
 (cd apps/t4-container && uv run pytest)
 (cd apps/t5-alerts && uv run pytest)
 (cd apps/t6-paid-alerts && uv run pytest)
+(cd apps/t7-help && uv run pytest)
 uv run --no-project --with pytest pytest tests
 usvc_seller specs validate services   # the container spec needs a recent unitysvc-sellers
 ```
