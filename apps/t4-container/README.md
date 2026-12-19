@@ -29,4 +29,8 @@ docker run --rm -p 8000:8000 -e ZIP_CODE=78701 -e UNITYSVC_API_KEY=your-key ghcr
 Open <http://localhost:8000>. With a key that may use `notify`, this sends a real
 notification when a pickup is due tomorrow.
 
-The image is not published yet, so the spec cannot be uploaded.
+## Publish the image
+
+Push a tag named `t4-v<version>`; the workflow publishes
+`ghcr.io/unitysvc-labs/trash-pickup-t4:<version>`. Then pin that version and its
+digest in the spec's `compose.yaml`.

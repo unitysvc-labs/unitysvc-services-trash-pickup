@@ -1,0 +1,29 @@
+name: publish T4 image
+on:
+  push:
+    tags: ["t4-v*"]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --locked pytest -q
+        working-directory: apps/t4-container
+      - id: version
+        run: echo "value=${GITHUB_REF_NAME#t4-v}" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: apps/t4-container
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/unitysvc-labs/trash-pickup-t4:${{ steps.version.outputs.value }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
