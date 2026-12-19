@@ -1,6 +1,6 @@
 services:
   reminder:
-    image: ghcr.io/unitysvc-labs/trash-pickup-t4:0.1.0
+    image: ghcr.io/unitysvc-labs/trash-pickup-t4:0.1.2@sha256:2397f14ca10d29af09b51d525a9347dded3b6cecfb252e93c45e163597747234
     ports:
       - 8000
     volumes:
