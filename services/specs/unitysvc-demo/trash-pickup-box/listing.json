@@ -1,0 +1,26 @@
+{
+  "audience": [
+    "Sellers learning how to publish on UnitySVC",
+    "Demo only: the pickup schedule is fictional",
+    "Households wanting a private always-on reminder",
+    "The container is billed by the minute until you stop it"
+  ],
+  "currency": "USD",
+  "display_name": "Trash Pickup Days: Your Own Reminder (T4 demo)",
+  "documents": {
+    "Connectivity test": {
+      "$doc_preset": "container_connectivity"
+    }
+  },
+  "list_price": {
+    "base": {
+      "type": "base_cost"
+    },
+    "description": "Compute cost plus 20%, billed by the minute while running (demo)",
+    "factor": "1.2",
+    "type": "multiply"
+  },
+  "name": "unitysvc-demo/trash-pickup-box",
+  "status": "ready",
+  "time_created": "2026-12-19T00:00:00Z"
+}

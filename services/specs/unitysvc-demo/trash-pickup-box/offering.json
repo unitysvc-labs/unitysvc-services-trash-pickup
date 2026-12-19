@@ -1,0 +1,81 @@
+{
+  "capabilities": [
+    "trash-pickup-reminder | Runs a private instance that notifies you the day before pickup for your zip code, while it is running. Demo schedule, not real pickup data."
+  ],
+  "description": "A private reminder that tells you the day before your trash pickup.\n\nUnitySVC runs a small container for your enrollment, which checks your zip code's schedule and notifies you. It is billed by the minute while it runs, at compute cost plus 20%. The schedule is fictional demo data.\n\nTo use it, enroll with your zip code, approve the access it asks for, and start the instance. Stop it when you no longer want alerts.",
+  "instance_spec": "compose.yaml",
+  "name": "trash-pickup-box",
+  "payout_price": {
+    "percentage": "80",
+    "type": "revenue_share"
+  },
+  "status": "ready",
+  "summary": "T4 example: a private trash pickup reminder that runs for you.",
+  "time_created": "2026-12-19T00:00:00Z",
+  "upstream_access_config": {
+    "default": {
+      "access_method": "container",
+      "customer_access_requests": [
+        {
+          "justification": "Sends you the alert the day before pickup.",
+          "object": "service:notify",
+          "permissions": [
+            "invoke"
+          ],
+          "required": true
+        },
+        {
+          "justification": "Remembers which pickup you were already told about.",
+          "object": "service:storage",
+          "permissions": [
+            "read",
+            "write"
+          ],
+          "required": true
+        }
+      ],
+      "entries": [
+        {
+          "auth": "login",
+          "name": "web",
+          "port": 8000,
+          "service": "reminder"
+        }
+      ],
+      "environment": {
+        "reminder": {
+          "UNITYSVC_API_KEY": "{{ enrollment.apikey }}",
+          "ZIP_CODE": "{{ params.zip }}"
+        }
+      },
+      "params": {
+        "schema": {
+          "properties": {
+            "zip": {
+              "pattern": "^[0-9]{5}$",
+              "title": "Zip code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "zip"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "zip": "78701"
+        }
+      },
+      "resources": "nano",
+      "volumes": {
+        "data": {
+          "gid": 10001,
+          "mode": "rw",
+          "source": "{{ storage.path }}/state",
+          "type": "persist",
+          "uid": 10001
+        }
+      }
+    }
+  }
+}
