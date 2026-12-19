@@ -1,6 +1,6 @@
 # Seven ways to let your residents know trash pickup days
 
-> **Draft.** None of the seven demo services is published yet, so the addresses below do not answer. The pickup schedule is fictional demo data.
+> **Draft.** None of the demo services is published yet, so the addresses below do not answer. The pickup schedule is fictional demo data.
 
 You run a small town's trash service, or you are the neighbor who always knows. Enter a zip code, get the next trash and recycling days. The program that answers that fits on a page. How you offer it to people is the real decision, and it is the same decision every seller on UnitySVC makes.
 
@@ -83,6 +83,18 @@ Each enrollment gets a private support room. Our demo reads new messages, replie
 
 [App](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t7-help) · [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-help)
 
+## All together: one listing that does several
+
+You don't have to pick only one. [`trash-pickup-all`](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-all) is a single listing with a website (T1), an API (T2), alerts (T5) and a support room (T7):
+
+- Anyone can read the website, free.
+- Any UnitySVC customer can call the API at $0.001 a request, without enrolling.
+- A resident who enrolls with a zip code gets free alerts and a room, at $0.01 an answered question.
+
+The spec has two channels, one open and one that customers enroll in. That also lets other sellers build on it: a newsletter service, say, can ask its own customer to approve calls to your API and put the pickup days in each issue, with that customer paying for the calls.
+
+The hosted container (T4) is not part of it: a container cannot yet share a listing with other channels. [App](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/trash-pickup-all)
+
 ## Which one is yours?
 
 - You only want to be found: **T1**.
@@ -90,8 +102,9 @@ Each enrollment gets a private support room. Our demo reads new messages, replie
 - You have software that can run per customer: **T4**.
 - You have a service that does things for people: **T5**, or **T6** to charge for it.
 - You do the work yourself: **T7**.
+- You offer several of these: put them in one listing, as above.
 
-T5, T6 and T7 are open only to trusted or partner sellers.
+T5, T6 and T7, and any listing that uses them, are open only to trusted or partner sellers.
 
 To start, copy the spec folder of your type, replace the schedule lookup with your own data, and check it:
 
