@@ -61,8 +61,28 @@ def create_app(reminder: Reminder, every_seconds: int | None = None) -> FastAPI:
     return app
 
 
+def unconfigured_app(missing: list[str]) -> FastAPI:
+    """Stay up and say what is missing, instead of restarting over and over. Sends nothing."""
+    app = FastAPI()
+
+    @app.get("/", response_class=HTMLResponse)
+    def status():
+        names = escape(", ".join(missing))
+        return f'<!doctype html><meta charset="utf-8"><title>Not set up</title><p>Not set up: {names} missing. No alerts are sent.</p>'
+
+    @app.get("/health")
+    def health():
+        return {"ok": True}
+
+    return app
+
+
 def app_from_env() -> FastAPI:
     logging.basicConfig(level=logging.INFO)
+    missing = [name for name in ("ZIP_CODE", "UNITYSVC_API_KEY") if not os.environ.get(name)]
+    if missing:
+        log.warning("Not set up, so no alerts are sent. Missing: %s", ", ".join(missing))
+        return unconfigured_app(missing)
     reminder = Reminder(
         zip_code=os.environ["ZIP_CODE"],
         api_key=os.environ["UNITYSVC_API_KEY"],
