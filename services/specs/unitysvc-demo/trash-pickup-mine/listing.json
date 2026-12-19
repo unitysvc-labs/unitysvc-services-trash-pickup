@@ -1,0 +1,28 @@
+{
+  "audience": [
+    "Sellers learning how to publish on UnitySVC",
+    "Demo only: the pickup schedule is fictional",
+    "Customers who want their own endpoint for one zip code; each request costs $0.001"
+  ],
+  "currency": "USD",
+  "display_name": "Trash Pickup Days: Your Zip Code (T3 demo)",
+  "documents": {
+    "Connectivity test": {
+      "$doc_preset": "api_connectivity"
+    }
+  },
+  "list_price": {
+    "description": "$0.001 per request (demo)",
+    "price": "0.001",
+    "type": "constant"
+  },
+  "name": "unitysvc-demo/trash-pickup-mine",
+  "status": "ready",
+  "time_created": "2026-12-19T00:00:00Z",
+  "user_access_interfaces": {
+    "default": {
+      "access_method": "http",
+      "base_url": "${API_GATEWAY_BASE_URL}/demo/trash-pickup-mine"
+    }
+  }
+}

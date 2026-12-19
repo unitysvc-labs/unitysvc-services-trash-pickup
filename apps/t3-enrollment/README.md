@@ -27,8 +27,11 @@ TRASH_API_KEY=dev-only-key uv run uvicorn --factory app:app_from_env --port 8767
 ```
 
 ```bash
-curl -H "Authorization: Bearer dev-only-key" "http://localhost:8767/api/days?zip=78701"
+curl -H "Authorization: Bearer dev-only-key" "http://localhost:8767/api/days/78701"
 ```
 
-This is the call the gateway makes, with your key and the customer's zip code.
+This is the call the gateway makes: your key, and the customer's zip code in the
+path. A `?zip=` added by the caller is ignored there.
 The API stays closed until `TRASH_API_KEY` is set.
+
+The spec is [`trash-pickup-mine`](../../services/specs/unitysvc-demo/trash-pickup-mine).

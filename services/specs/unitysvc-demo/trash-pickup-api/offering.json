@@ -1,0 +1,21 @@
+{
+  "capabilities": [
+    "trash-pickup-lookup | Send a 5-digit zip code to the API and get the next trash and recycling dates as JSON. Demo schedule, not real pickup data."
+  ],
+  "description": "An API that returns the next trash and recycling dates for a zip code.\n\nThe gateway calls the seller's server with the seller's key and charges $0.001 for each request. The schedule is fictional demo data.\n\nTo use it, call the service address with your UnitySVC API key and add ?zip= with a 5-digit zip code.",
+  "name": "trash-pickup-api",
+  "payout_price": {
+    "percentage": "80",
+    "type": "revenue_share"
+  },
+  "status": "ready",
+  "summary": "T2 example: trash pickup days from an API, charged per request.",
+  "time_created": "2026-12-19T00:00:00Z",
+  "upstream_access_config": {
+    "default": {
+      "access_method": "http",
+      "api_key": "${ secrets.TRASH_API_KEY }",
+      "base_url": "https://demo.unitysvc.com/api/days"
+    }
+  }
+}

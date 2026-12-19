@@ -27,4 +27,5 @@ curl -H "Authorization: Bearer dev-only-key" "http://localhost:8766/api/days?zip
 ```
 
 `dev-only-key` stands for your own key, which the gateway sends to this server.
-The API stays closed until `TRASH_API_KEY` is set.
+The API stays closed until `TRASH_API_KEY` is set. A request with no `zip` answers
+with usage help, so the standard connectivity test passes.
