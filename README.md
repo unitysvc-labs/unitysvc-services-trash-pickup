@@ -2,6 +2,34 @@
 
 **Seven ways to let your residents know trash pickup days.**
 
-One small application, published on [UnitySVC](https://unitysvc.com) seven ways (T1 to T7), as examples for sellers. The pickup schedule is fictional demo data.
+One small application, published on [UnitySVC](https://unitysvc.com) seven ways (T1 to T7), as examples for sellers. **The pickup schedule is fictional demo data.**
 
-Status: not built yet. The design is in [unitysvc-services-demo#54](https://github.com/unitysvc-labs/unitysvc-services-demo/issues/54).
+The design is in [unitysvc-services-demo#54](https://github.com/unitysvc-labs/unitysvc-services-demo/issues/54).
+
+To follow one example, read its app folder and its spec folder. All specs are in
+`services/specs`, the usual layout of a seller repository. A spec is added once
+its example can run.
+
+| Type | App | Spec | Status |
+|---|---|---|---|
+| T1 listing only | [`apps/t1-website`](apps/t1-website) | [`trash-pickup-web`](services/specs/unitysvc-demo/trash-pickup-web) | built, not hosted or uploaded |
+| T2 metered gateway | [`apps/t2-api`](apps/t2-api) | not written | app built |
+| T3 per-customer gateway | uses the T2 app | not written | |
+| T4 to T7 | | | not built |
+
+Each app has its own copy of `schedule.py`, so you can copy its folder alone.
+A test fails if the copies differ.
+
+## Test
+
+```bash
+(cd apps/t1-website && uv run pytest)
+(cd apps/t2-api && uv run pytest)
+uv run --no-project --with pytest pytest tests
+usvc_seller specs validate services
+```
+
+## Make it yours
+
+Replace `pickup_days` in your app's `schedule.py` with a lookup in your own route
+data.

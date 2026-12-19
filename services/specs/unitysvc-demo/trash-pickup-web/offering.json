@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "trash-pickup-lookup | Enter a 5-digit zip code on the website and see the next trash and recycling days. Demo schedule, not real pickup data."
+  ],
+  "description": "A website that shows the next trash and recycling days for a zip code.\n\nThe site runs on the seller's own server. UnitySVC only lists it: there is no gateway, no key and no billing. The schedule is fictional demo data.\n\nTo use it, open the homepage link, enter a 5-digit zip code and read the next pickup dates.",
+  "details": {
+    "links": {
+      "Documentation": "https://github.com/unitysvc-labs/unitysvc-services-trash-pickup",
+      "homepage": "https://demo.unitysvc.com/trash-pickup-days"
+    }
+  },
+  "name": "trash-pickup-web",
+  "status": "ready",
+  "summary": "T1 example: a trash pickup lookup website, listed on UnitySVC.",
+  "time_created": "2026-12-19T00:00:00Z"
+}
