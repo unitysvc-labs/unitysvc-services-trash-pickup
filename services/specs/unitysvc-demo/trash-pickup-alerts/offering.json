@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "trash-pickup-reminder | Notifies you the day before pickup for your zip code. Does not arrange or change any pickup. Demo schedule, not real pickup data."
+  ],
+  "description": "A free alert the day before your trash pickup.\n\nThe seller's app checks your zip code's schedule and sends you a UnitySVC notification. It runs on the seller's own server and charges nothing. The schedule is fictional demo data.\n\nTo use it, enroll with your zip code and approve the access it asks for. Cancel the enrollment to stop the alerts.",
+  "name": "trash-pickup-alerts",
+  "status": "ready",
+  "summary": "T5 example: a free alert the day before your trash pickup.",
+  "time_created": "2026-12-19T00:00:00Z",
+  "upstream_access_config": {
+    "default": {
+      "customer_access_requests": [
+        {
+          "justification": "Sends you the alert the day before pickup.",
+          "object": "service:notify",
+          "permissions": [
+            "invoke"
+          ],
+          "required": true
+        }
+      ],
+      "params": {
+        "schema": {
+          "properties": {
+            "zip": {
+              "pattern": "^[0-9]{5}$",
+              "title": "Zip code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "zip"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "zip": "78701"
+        }
+      }
+    }
+  }
+}

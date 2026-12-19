@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [t1-website, t2-api, t3-enrollment, t4-container]
+        app: [t1-website, t2-api, t3-enrollment, t4-container, t5-alerts]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
