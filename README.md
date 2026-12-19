@@ -14,7 +14,7 @@ its example can run.
 |---|---|---|---|
 | T1 listing only | [`apps/t1-website`](apps/t1-website) | [`trash-pickup-web`](services/specs/unitysvc-demo/trash-pickup-web) | built, not hosted or uploaded |
 | T2 metered gateway | [`apps/t2-api`](apps/t2-api) | not written | app built |
-| T3 per-customer gateway | uses the T2 app | not written | |
+| T3 per-customer gateway | [`apps/t3-enrollment`](apps/t3-enrollment), identical to T2 | not written | app built |
 | T4 to T7 | | | not built |
 
 Each app has its own copy of `schedule.py`, so you can copy its folder alone.
@@ -25,6 +25,7 @@ A test fails if the copies differ.
 ```bash
 (cd apps/t1-website && uv run pytest)
 (cd apps/t2-api && uv run pytest)
+(cd apps/t3-enrollment && uv run pytest)
 uv run --no-project --with pytest pytest tests
 usvc_seller specs validate services
 ```
