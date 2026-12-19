@@ -1,0 +1,11 @@
+{
+  "author_name": "UnitySVC",
+  "excerpt": "One small application, published on UnitySVC seven ways: a listing, a metered API, a per-customer endpoint, a hosted container, a free app, a paid app and a support room. Pick the one that looks like your service and copy it.",
+  "meta": {
+    "issue": "unitysvc-labs/unitysvc-services-demo#54",
+    "kind": "tutorial"
+  },
+  "slug": "seven-ways-trash-pickup-days",
+  "tags": ["tutorial", "sellers", "examples"],
+  "title": "Seven ways to let your residents know trash pickup days"
+}

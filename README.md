@@ -37,6 +37,20 @@ uv run --no-project --with pytest pytest tests
 usvc_seller specs validate services   # the container spec needs a recent unitysvc-sellers
 ```
 
+## Tutorial
+
+[Seven ways to let your residents know trash pickup days](tutorials/seven-ways-trash-pickup-days/content.md)
+is a draft blog post about these examples. To upload it, an admin passes the post
+folder itself (a new post starts as a draft); publishing it is a separate step.
+
+```bash
+usvc_admin blogs validate tutorials/seven-ways-trash-pickup-days
+```
+
+```bash
+usvc_admin blogs upload -d tutorials/seven-ways-trash-pickup-days
+```
+
 ## Make it yours
 
 Replace `pickup_days` in your app's `schedule.py` with a lookup in your own route
