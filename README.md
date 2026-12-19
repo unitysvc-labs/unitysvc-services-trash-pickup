@@ -17,7 +17,8 @@ its example can run.
 | T3 per-customer gateway | [`apps/t3-enrollment`](apps/t3-enrollment), identical to T2 | [`trash-pickup-mine`](services/specs/unitysvc-demo/trash-pickup-mine) | built, not hosted or uploaded |
 | T4 hosted app | [`apps/t4-container`](apps/t4-container) | [`trash-pickup-box`](services/specs/unitysvc-demo/trash-pickup-box) | built, not uploaded |
 | T5 alerts from your server | [`apps/t5-alerts`](apps/t5-alerts) | [`trash-pickup-alerts`](services/specs/unitysvc-demo/trash-pickup-alerts) | built, not uploaded or hosted |
-| T6 to T7 | | | not built |
+| T6 paid alerts from your server | [`apps/t6-paid-alerts`](apps/t6-paid-alerts) | [`trash-pickup-alerts-paid`](services/specs/unitysvc-demo/trash-pickup-alerts-paid) | built, not uploaded or hosted |
+| T7 | | | not built |
 
 Each app has its own copy of `schedule.py`, so you can copy its folder alone.
 A test fails if the copies differ.
@@ -30,6 +31,7 @@ A test fails if the copies differ.
 (cd apps/t3-enrollment && uv run pytest)
 (cd apps/t4-container && uv run pytest)
 (cd apps/t5-alerts && uv run pytest)
+(cd apps/t6-paid-alerts && uv run pytest)
 uv run --no-project --with pytest pytest tests
 usvc_seller specs validate services   # the container spec needs a recent unitysvc-sellers
 ```

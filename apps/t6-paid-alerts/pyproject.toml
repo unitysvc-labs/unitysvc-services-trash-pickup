@@ -1,0 +1,11 @@
+[project]
+name = "trash-pickup-t6-paid-alerts"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "tzdata", "unitysvc-sellers>=0.3.30"]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

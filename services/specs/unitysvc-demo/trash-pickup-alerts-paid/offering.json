@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "trash-pickup-reminder | Notifies you the day before pickup for your zip code and charges for each alert. Does not arrange or change any pickup. Demo schedule, not real pickup data."
+  ],
+  "description": "An alert the day before your trash pickup, at $0.01 per alert.\n\nThe seller's app checks your zip code's schedule, sends you a UnitySVC notification and then charges you for it. You are not charged for an alert that was not sent. This is a demo with a fictional schedule, and the charge is real money.\n\nTo use it, enroll with your zip code and approve the access it asks for. Cancel the enrollment to stop the alerts and the charges.",
+  "name": "trash-pickup-alerts-paid",
+  "payout_price": {
+    "percentage": "80",
+    "type": "revenue_share"
+  },
+  "status": "ready",
+  "summary": "T6 example: an alert the day before your trash pickup, $0.01 each.",
+  "time_created": "2026-12-19T00:00:00Z",
+  "upstream_access_config": {
+    "default": {
+      "customer_access_requests": [
+        {
+          "justification": "Sends you the alert the day before pickup.",
+          "object": "service:notify",
+          "permissions": [
+            "invoke"
+          ],
+          "required": true
+        },
+        {
+          "justification": "Charges $0.01 for each alert sent, one at a time.",
+          "object": "service:bill",
+          "options": "max_units_per_charge=1",
+          "permissions": [
+            "charge"
+          ],
+          "required": true
+        }
+      ],
+      "params": {
+        "schema": {
+          "properties": {
+            "zip": {
+              "pattern": "^[0-9]{5}$",
+              "title": "Zip code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "zip"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "zip": "78701"
+        }
+      }
+    }
+  }
+}
