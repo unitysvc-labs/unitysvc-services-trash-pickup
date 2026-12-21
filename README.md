@@ -39,6 +39,21 @@ uv run --no-project --with pytest pytest tests
 usvc_seller specs validate services   # the container spec needs a recent unitysvc-sellers
 ```
 
+## Upload to UnitySVC
+
+Two manual workflows (Actions tab, Run workflow) upload the services through the shared labs
+workflows. Staging first: it uploads, submits and makes the services visible, and writes each
+service's id back to `services/specs/**/service.json`. Production reuses those ids, and is
+manual only because T6 and T7 charge real money.
+
+| Workflow | Secrets it needs |
+|---|---|
+| `upload-to-staging` | `UNITYSVC_SELLER_STAGING_API_KEY`, `UNITYSVC_SELLER_STAGING_API_URL`, `TRASH_API_KEY` |
+| `upload-to-production` | `UNITYSVC_SELLER_PRODUCTION_API_KEY`, `UNITYSVC_SELLER_PRODUCTION_API_URL`, `TRASH_API_KEY` |
+
+Each offering is tagged `feature:demo`, so the platform's Demo group collects the services and
+keeps them out of the other groups.
+
 ## Tutorial
 
 [Seven ways to let your residents know trash pickup days](tutorials/seven-ways-trash-pickup-days/content.md)

@@ -1,0 +1,28 @@
+name: Upload Data to Production
+
+# Manual only, and not on merge like most seller repos: T6 and T7 charge real
+# money, so nothing here goes live until someone runs it, after the same
+# services have been through staging (the service ids that run writes back are
+# what production reuses).
+#
+# Needs these repository (or organization) secrets:
+#   UNITYSVC_SELLER_PRODUCTION_API_KEY, UNITYSVC_SELLER_PRODUCTION_API_URL
+#   TRASH_API_KEY   the key the T2 service sends to the demo upstream
+
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Send every service, ignoring the saved upload state"
+        type: boolean
+        default: false
+
+jobs:
+  upload:
+    uses: unitysvc-labs/.github/.github/workflows/seller-upload-production.yml@main
+    with:
+      full: ${{ inputs.full }}
+    secrets: inherit
+    permissions:
+      contents: write
+      actions: read

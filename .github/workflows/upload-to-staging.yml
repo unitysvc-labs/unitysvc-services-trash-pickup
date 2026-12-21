@@ -1,0 +1,26 @@
+name: Upload Data to Staging
+
+# Uploads the eight trash pickup services to staging, submits them for review
+# and makes them visible. Manual: run it from the Actions tab.
+#
+# Needs these repository (or organization) secrets:
+#   UNITYSVC_SELLER_STAGING_API_KEY, UNITYSVC_SELLER_STAGING_API_URL
+#   TRASH_API_KEY   the key the T2 service sends to the demo upstream
+
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Send every service, ignoring the saved upload state"
+        type: boolean
+        default: false
+
+jobs:
+  upload:
+    uses: unitysvc-labs/.github/.github/workflows/seller-upload-staging.yml@main
+    with:
+      full: ${{ inputs.full }}
+    secrets: inherit
+    permissions:
+      contents: write
+      actions: read
