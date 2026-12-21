@@ -12,5 +12,8 @@
   "name": "trash-pickup-web",
   "status": "ready",
   "summary": "T1 example: a trash pickup lookup website, listed on UnitySVC.",
+  "tags": [
+    "feature:demo"
+  ],
   "time_created": "2026-12-19T00:00:00Z"
 }

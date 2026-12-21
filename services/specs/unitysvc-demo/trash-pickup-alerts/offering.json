@@ -6,6 +6,9 @@
   "name": "trash-pickup-alerts",
   "status": "ready",
   "summary": "T5 example: a free alert the day before your trash pickup.",
+  "tags": [
+    "feature:demo"
+  ],
   "time_created": "2026-12-19T00:00:00Z",
   "upstream_access_config": {
     "default": {

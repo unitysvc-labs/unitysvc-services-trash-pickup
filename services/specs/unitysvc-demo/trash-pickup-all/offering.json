@@ -18,6 +18,9 @@
   },
   "status": "ready",
   "summary": "Website, API, alerts and a support room for trash pickup days, in one service.",
+  "tags": [
+    "feature:demo"
+  ],
   "time_created": "2026-12-19T00:00:00Z",
   "upstream_access_config": {
     "api": {

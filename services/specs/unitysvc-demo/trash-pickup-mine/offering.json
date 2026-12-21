@@ -10,6 +10,9 @@
   },
   "status": "ready",
   "summary": "T3 example: your own endpoint for your zip code, charged per request.",
+  "tags": [
+    "feature:demo"
+  ],
   "time_created": "2026-12-19T00:00:00Z",
   "upstream_access_config": {
     "default": {
