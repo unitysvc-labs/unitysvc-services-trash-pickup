@@ -56,17 +56,19 @@ keeps them out of the other groups.
 
 ## Tutorial
 
-[Seven ways to let your residents know trash pickup days](tutorials/seven-ways-trash-pickup-days/content.md)
-is a draft blog post about these examples. To upload it, an admin passes the post
-folder itself (a new post starts as a draft); publishing it is a separate step.
+[Seven ways to bring your app to customers on UnitySVC](tutorials/seven-ways-trash-pickup-days/content.md)
+is a draft blog post for prospective sellers about these examples. A seller uploads it as
+a draft with their own seller key, submits it for review, and UnitySVC staff publish it.
 
 ```bash
-usvc_admin blogs validate tutorials/seven-ways-trash-pickup-days
+usvc seller blogs validate -d tutorials/seven-ways-trash-pickup-days
 ```
 
 ```bash
-usvc_admin blogs upload -d tutorials/seven-ways-trash-pickup-days
+usvc seller blogs upload -d tutorials/seven-ways-trash-pickup-days
 ```
+
+Add `--submit` to the upload command to send it for review in the same step.
 
 ## Make it yours
 

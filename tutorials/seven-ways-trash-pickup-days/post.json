@@ -1,11 +1,6 @@
 {
-  "author_name": "UnitySVC",
-  "excerpt": "One small application, published on UnitySVC seven ways: a listing, a metered API, a per-customer endpoint, a hosted container, a free app, a paid app and a support room. Pick the one that looks like your service and copy it.",
-  "meta": {
-    "issue": "unitysvc-labs/unitysvc-services-demo#54",
-    "kind": "tutorial"
-  },
+  "excerpt": "Building an app is cheap now; reaching customers is not. One small app published on UnitySVC seven ways, from a plain listing to a metered API, a hosted container, a paid app and a support room, with what each asks of you, what it gives customers and what the platform does for you.",
   "slug": "seven-ways-trash-pickup-days",
   "tags": ["tutorial", "sellers", "examples"],
-  "title": "Seven ways to let your residents know trash pickup days"
+  "title": "Seven ways to bring your app to customers on UnitySVC"
 }
