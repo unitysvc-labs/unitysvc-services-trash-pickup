@@ -34,17 +34,21 @@ UnitySVC aims to shorten the three things between your code and a paying custome
 - *Enrollment* and *customer grants* give each customer one place to sign up and see what your service may do for them.
 - *Wallet, invoices and payouts* collect one bill from the customer and pay you your share. In the demos the seller gets 80%.
 
-You use only what your application needs. The seven ways below differ mainly in how much of this you take on.
+You use only what your application needs. Whatever the way, three questions decide it, and the rest of this post answers them for each:
 
-| | How customers use it | Who runs the code | Demo price |
-|---|---|---|---|
-| [T1 Listing](#t1-listing-only) | visit your website | you | free, you collect payment |
-| [T2 Metered gateway](#t2-metered-gateway) | call an API with their UnitySVC key | you | $0.001 a request |
-| [T3 Per-customer gateway](#t3-per-customer-gateway) | call their own configured endpoint | you | $0.001 a request |
-| [T4 Hosted app](#t4-hosted-app) | open a private copy | UnitySVC | compute cost plus 20% |
-| [T5 App using Me services](#t5-app-using-me-services) | get alerts from your app | you | free |
-| [T6 Paid app](#t6-paid-app) | the same alerts, paid per alert | you | $0.01 an alert |
-| [T7 Human service](#t7-human-service) | ask in a room | you (or a person) | $0.01 an answer |
+- **How do you gain customers?** Who finds you, and how do they sign up?
+- **How do you provide the service?** Where does your code run, and how does it reach the customer?
+- **How do you charge?** What is the unit, and who collects the money?
+
+| | Gain customers | Provide the service | Charge | Demo price |
+|---|---|---|---|---|
+| [T1 Listing](#t1-listing-only) | catalog, then your site | your site | you, directly | free |
+| [T2 Metered gateway](#t2-metered-gateway) | developers and other services | your API, behind the gateway | UnitySVC, per call | $0.001 a request |
+| [T3 Per-customer gateway](#t3-per-customer-gateway) | developers and other services, enrolled per setting | your API, configured per customer | UnitySVC, per call | $0.001 a request |
+| [T4 Hosted app](#t4-hosted-app) | catalog, then enroll | UnitySVC runs your container | UnitySVC, per minute | compute plus 20% |
+| [T5 App using Me services](#t5-app-using-me-services) | catalog, then enroll and approve | your server or their device | free, or you directly | free |
+| [T6 Paid app](#t6-paid-app) | same as T5 | same as T5 | you, through `bill` | $0.01 an alert |
+| [T7 Human service](#t7-human-service) | catalog, then enroll | you, in a room | you, through `bill` | $0.01 an answer |
 
 The T6 and T7 demos charge real money, although the schedule is not real.
 
@@ -52,96 +56,96 @@ The T6 and T7 demos charge real money, although the schedule is not real.
 
 ### T1 Listing only
 
-**How customers interact.** They find your listing and click through to your website, then sign up and pay you there.
+**Gain customers.** Residents find the listing in the catalog and click through to your website. Nothing changes about how you sign people up.
 
-**Pros.** You change nothing. Customers find you in the catalog and you keep your own relationship and checkout.
+**Provide the service.** On your own site, as before.
 
-**Cons.** UnitySVC does no delivery or billing. Conversion depends on your site.
+**Charge.** You do, with your own checkout. UnitySVC takes no part.
 
-**What UnitySVC does.** The catalog and your product links.
+**Trade-off.** You change nothing and keep the whole relationship, but you build and run everything, and nothing is measured or billed for you.
 
 **To build it.** Write an offering with `details.links.homepage` and no upstream channel, no interfaces and no price. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-web) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t1-website)
 
 ### T2 Metered gateway
 
-**How customers interact.** They call your API through the gateway with their own UnitySVC key. They never see your server's key and need no setup with you:
+**Gain customers.** For this app, a resident has no reason to call an API: they want a reminder, not JSON. The customer here is a developer or a service that needs pickup days inside something else, such as an HOA portal that shows each household its next pickup next to the dues and the maintenance requests. You are not trying to win the portal's residents. You are the part of the portal that nobody else wants to build, and a catalog full of developers is how they find you.
+
+**Provide the service.** Run your API as it is. The gateway sits in front: it authenticates each caller with their own UnitySVC key, routes the call to your server with your key, and never shows them your key. The portal calls:
 
 ```bash
 curl -H "Authorization: Bearer $UNITYSVC_API_KEY" \
   "https://api.svcpass.com/demo/trash-pickup-days?zip=78701"
 ```
 
-**Pros.** No sign-up, keys or billing to build. Any customer can try it in a minute, and every call is metered per customer.
+**Charge.** Per call, metered by the gateway and billed to the caller's wallet. The portal pays you for the days it shows, and decides itself whether to charge its residents, include it in dues or absorb it.
 
-**Cons.** You run the server and its capacity. It is the same for every customer, so there is no per-customer setting.
-
-**What UnitySVC does.** The API gateway: authentication, routing, metering and billing per call.
+**Trade-off.** No keys, sign-up or billing to build, and a customer can try it in a minute. You run the server and its capacity, and the service is the same for every caller.
 
 **To build it.** Give the spec your server's address, a secret holding your key to it, and a price per request. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-api) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t2-api)
 
 ### T3 Per-customer gateway
 
-**How customers interact.** They enroll once and give a setting, here their zip code. Then they call their own endpoint:
+**Gain customers.** The same developers and services as T2, now with a setting of their own. A portal for one community enrolls once with that community's zip code. A portal that serves ten communities enrolls ten times.
+
+**Provide the service.** The same server as T2. The gateway keeps each enrollment's setting and fills it into the address of your server, so the portal never repeats it in each call:
 
 ```bash
 curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CODE>"
 ```
 
-**Pros.** The same server serves every customer differently, and customers don't repeat themselves in each call.
+**Charge.** Per call, as T2, but per enrollment, so each community's use is its own line.
 
-**Cons.** Customers have one more step, enrolling, before the first call.
-
-**What UnitySVC does.** The same gateway as T2, plus enrollment: it keeps each customer's setting and sends it to your server.
+**Trade-off.** The same server fits every customer, in the customer's terms. One more step, enrolling, comes before the first call.
 
 **To build it.** Compared to T2, add a parameter such as `zip` to the channel and use `{{ params.zip }}` in your server's address. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-mine) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t3-enrollment)
 
 ### T4 Hosted app
 
-**How customers interact.** They enroll and get a private copy of your app at its own address. Ours reminds them by notification without being asked, with their zip code and a key limited to what they approved: sending them notifications, and storage to remember what was already sent.
+**Gain customers.** A resident finds the app in the catalog and enrolls. They are your customer directly, with no site of yours in the way.
 
-**Pros.** You run no servers. Each customer's data and instance are separate, and a customer can stop paying by stopping the instance.
+**Provide the service.** UnitySVC runs a private copy of your container for each enrollment, at its own address. Ours reminds them by notification without being asked, with their zip code and a key limited to what they approved: sending them notifications, and storage to remember what was already sent. You run no servers.
 
-**Cons.** You package the app as a container. Customers pay for running time, so the app has to be worth keeping on.
+**Charge.** UnitySVC bills the running time by the minute, at compute cost plus your margin, and you receive your share. The customer stops paying by stopping the instance.
 
-**What UnitySVC does.** Compute Cloud starts and stops an instance for each enrollment and bills the running time, by the minute. Me services (notifications and storage here) are available to the instance.
+**Trade-off.** Each customer's data and instance are separate, but you package the app as a container, and it has to be worth keeping on.
 
-**To build it.** Publish a container image and a short Compose file, name a size such as `nano`, and ask for the grants the app uses. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-box) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t4-container)
+**To build it.** Publish a container image and a short Compose file, name a size such as `nano`, and list the grants the app uses. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-box) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t4-container)
 
 ### T5 App using Me services
 
-**How customers interact.** They use your app wherever it runs, on your server or their own device, and connect it to their UnitySVC account. Ours sends a notification the day before pickup.
+**Gain customers.** Residents find the app in the catalog and enroll. They can also run it themselves, since it can be open source.
 
-**Pros.** The app keeps its own delivery, so you can keep it open source and run it anywhere. It can use the customer's own AI, notification channels and files without you holding their passwords or tokens.
+**Provide the service.** The app runs on your server or their device and does the work itself. With the resident's approval it uses their own notification channels, so it sends the alert the day before pickup without you holding their passwords or tokens. Your app gets a short-lived key that acts for that customer, within what they approved. Cancelling the enrollment ends it.
 
-**Cons.** You run the server. Nothing is charged through UnitySVC.
+**Charge.** Nothing through UnitySVC in the demo, so it is free. You can sell something around it, such as support, yourself.
 
-**What UnitySVC does.** Enrollment shows the customer exactly what the app asks for, and the customer approves it. Your app then gets a short-lived key that acts for that customer, and only within what they approved. Cancelling the enrollment ends the access.
+**Trade-off.** You keep full control of delivery, and open source is fine. You run the server, and there is no income from the platform.
 
 **To build it.** Register the app on UnitySVC as a service with a Me-bound channel, and list the grants it needs, here `service:notify`, in the customer access requests. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-alerts) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t5-alerts)
 
 ### T6 Paid app
 
-**How customers interact.** The same as T5, plus the customer approves your app billing them, with a limit. The app sends the alert first and charges after, so nobody pays for an alert that was not sent.
+**Gain customers.** The same as T5, plus the resident approves your app billing them, with a limit, when they enroll. The price and the limit are visible before they agree.
 
-**Pros.** You charge for whatever unit makes sense: an alert, a report, a seat-month. The customer pays through their UnitySVC wallet, and you don't handle cards.
+**Provide the service.** The same app. It sends the alert first and charges after, so nobody pays for an alert that was not sent.
 
-**Cons.** A customer can refuse a charge with a spending cap, so treat an accepted charge as received, not as paid.
+**Charge.** Per unit, here an alert, through `bill`, from the customer's UnitySVC wallet. You don't handle cards. UnitySVC invoices and pays you your share.
 
-**What UnitySVC does.** The wallet, the `bill` service that takes your charges, and then invoices and payouts.
+**Trade-off.** You charge for whatever unit makes sense: an alert, a report, a seat-month. A customer can refuse a charge with a spending cap, so treat an accepted charge as received, not as paid.
 
-**To build it.** Compared to T5, also list `service:bill` in the customer grants and set the price of one unit. Send each charge with an idempotency key, here the enrollment and the pickup date, so a retry cannot charge twice. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-alerts-paid) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t6-paid-alerts)
+**To build it.** Compared to T5, register the app and yourself as a seller with a listing price, and list `service:bill` in the customer grants. Send each charge with an idempotency key, here the enrollment and the pickup date, so a retry cannot charge twice. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-alerts-paid) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t6-paid-alerts)
 
 ### T7 Human service
 
-**How customers interact.** Each enrollment gets a private room with you. They ask in the room, you answer, and each answer is charged. Our demo replies automatically with the dates for the zip code in the message, and says so. A message with no zip code gets help text and costs nothing.
+**Gain customers.** Residents find the service in the catalog and enroll. Each enrollment gets a private room with you, and the enrollment is the relationship.
 
-**Pros.** It suits work that needs a person, such as consulting, tutoring or review, and still has sign-up and payment handled.
+**Provide the service.** They ask in the room and you answer. Our demo replies automatically with the dates for the zip code in the message, and says so. A message with no zip code gets help text and costs nothing. A person can answer instead of a program, with the same spec, which is what this type is for: consulting, tutoring, review.
 
-**Cons.** It scales with your hours. Customers expect a reply.
+**Charge.** Per answer, through `bill`, as in T6. Hours or deliverables work the same way.
 
-**What UnitySVC does.** Rooms for the conversation, and `bill` for the charge.
+**Trade-off.** It suits work that needs a person, with sign-up and payment handled. It scales with your hours, and customers expect a reply.
 
-**To build it.** Compared to T6, request `resource:room` as well as `service:bill`. A person can answer instead of a program, with the same spec. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-help) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t7-help)
+**To build it.** Compared to T6, request `resource:room` as well as `service:bill`. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-help) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t7-help)
 
 ## 4. Combine them, then start
 
