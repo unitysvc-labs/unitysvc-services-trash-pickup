@@ -14,6 +14,14 @@ There is no single best way to do that. It depends on what your application is, 
 - **Run an app that acts for customers.** It can do real work on their behalf, but it needs their permission to touch their accounts.
 - **Serve people yourself.** The service is you, and it doesn't scale beyond your hours.
 
+Charging is the hardest part for a small service, so keep it in mind through the rest of this post:
+
+- **Cards are a barrier.** Many customers won't register a card with yet another small vendor.
+- **Fees swallow small charges.** Card processors typically take a fixed fee per transaction plus a percentage, so a charge of a cent or two, such as a pickup alert, can't be billed one at a time.
+- **So you need a bundle.** On your own you need enough services that a customer pays $10 or more a month to make the sign-up and the fees worth it. That is hard for most apps.
+
+A shared wallet changes the arithmetic. A customer adds a card to UnitySVC once, and every service they use draws from that one prepaid balance. You can charge a cent per customer and still be profitable.
+
 To compare them we picked one small application and published it all seven ways. It tells residents their trash and recycling pickup days: enter a zip code, get the next dates. The program fits on a page, so nothing hides the differences. All the code and specs are in [one repository](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup).
 
 ## 2. What UnitySVC does for a seller
@@ -32,7 +40,7 @@ UnitySVC aims to shorten the three things between your code and a paying custome
 **Customer acquisition: be found and be paid.**
 - The *catalog* lists what you offer so customers can find it.
 - *Enrollment* and *customer grants* give each customer one place to sign up and see what your service may do for them.
-- *Wallet, invoices and payouts* collect one bill from the customer and pay you your share. In the demos the seller gets 80%.
+- *Wallet, invoices and payouts* collect one bill from the customer and pay you your share. The customer registers a card once, for all sellers, and small charges draw from a prepaid balance, so a one-cent charge is practical. In the demos the seller gets 80%.
 
 You use only what your application needs. Whatever the way, three questions decide it, and the rest of this post answers them for each:
 
@@ -60,7 +68,7 @@ The T6 and T7 demos charge real money, although the schedule is not real.
 
 **Provide the service.** On your own site, as before.
 
-**Charge.** You do, with your own checkout. UnitySVC takes no part.
+**Charge.** You do, with your own checkout. UnitySVC takes no part. That means every customer registers a card with you, and card fees rule out a per-alert price. You need a plan worth about $10 a month to justify it, which a trash pickup reminder is not. Use this way when you already have a product that is.
 
 **Trade-off.** You change nothing and keep the whole relationship, but you build and run everything, and nothing is measured or billed for you.
 
@@ -129,7 +137,7 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CO
 
 **Provide the service.** The same app. It sends the alert first and charges after, so nobody pays for an alert that was not sent.
 
-**Charge.** Per unit, here an alert, through `bill`, from the customer's UnitySVC wallet. You don't handle cards. UnitySVC invoices and pays you your share.
+**Charge.** Per unit, here an alert, through `bill`, from the customer's UnitySVC wallet. You don't handle cards, and a charge of a cent works because the customer's wallet is shared across every service they use. UnitySVC invoices and pays you your share.
 
 **Trade-off.** You charge for whatever unit makes sense: an alert, a report, a seat-month. A customer can refuse a charge with a spending cap, so treat an accepted charge as received, not as paid.
 
