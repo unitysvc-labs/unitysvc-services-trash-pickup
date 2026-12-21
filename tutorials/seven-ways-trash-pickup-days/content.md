@@ -4,7 +4,7 @@
 
 ## 1. Reaching customers matters more than ever
 
-AI has made it cheap to build software. A weekend is enough for a useful tool, and an assistant can write much of it. What has not become cheaper is the part after the code: getting the tool in front of people, letting them sign in, running it, and being paid.
+Software is not cheap to build, and AI has not changed that for large products. What AI has made far easier is the small, specialized kind: a tool built for one group of customers, one job or one town. A weekend and an assistant are often enough, and customers increasingly want exactly that kind of customized service. But such a tool is rarely worth a large payment. What has not become easier is the part after the code: getting the tool in front of people, letting them sign in, running it, and being paid a little for it.
 
 There is no single best way to do that. It depends on what your application is, and each way trades something:
 
