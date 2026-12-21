@@ -4,7 +4,7 @@
 
 ## 1. Reaching customers matters more than ever
 
-Software is not cheap to build, and AI has not changed that for large products. What AI has made far easier is the small, specialized kind: a tool built for one group of customers, one job or one town. A weekend and an assistant are often enough, and customers increasingly want exactly that kind of customized service. But such a tool is rarely worth a large payment. What has not become easier is the part after the code: getting the tool in front of people, letting them sign in, running it, and being paid a little for it.
+Customers increasingly want services made for them: a tool for one town, one trade or one routine, instead of a large product built for everyone. AI makes these small, specialized apps much easier to build, so there will be many more of them. Each is worth only a little to each customer, though, so what decides whether it lasts is everything around the code: getting in front of the right people, letting them sign in, running it, and being paid small amounts without a large cost for every customer.
 
 There is no single best way to do that. It depends on what your application is, and each way trades something:
 
