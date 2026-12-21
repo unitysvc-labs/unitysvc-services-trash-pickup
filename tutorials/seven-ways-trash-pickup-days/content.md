@@ -22,7 +22,9 @@ Charging is the hardest part for a small service, so keep it in mind through the
 
 A shared wallet changes the arithmetic. A customer adds a card to UnitySVC once, and every service they use draws from that one prepaid balance. You can charge a cent per customer and still be profitable.
 
-To compare them we picked one small application and published it all seven ways. It tells residents their trash and recycling pickup days: enter a zip code, get the next dates. The program fits on a page, so nothing hides the differences. All the code and specs are in [one repository](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup).
+To compare them we picked one small application and published it all seven ways. Imagine a water management company that wants to tell the residents it serves their trash and recycling pickup days. The dates are not fixed: holidays, weather and route changes move them, so a printed calendar goes stale. The program takes a zip code and returns the next dates, and it fits on a page, so nothing hides the differences.
+
+The company's customers come in three kinds: **residents** directly, an **HOA** that wants the dates in its own portal, and a **city** that wants them on its website or in its systems. Which way suits depends on who you are serving. All the code and specs are in [one repository](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup).
 
 ## 2. What UnitySVC does for a seller
 
@@ -53,8 +55,8 @@ Whatever the way, three questions decide it, and the rest of this post answers t
 | | Gain customers | Provide the service | Charge | Demo price |
 |---|---|---|---|---|
 | [T1 Listing](#t1-listing-only) | catalog, then your site | your site | you, directly | free |
-| [T2 Metered gateway](#t2-metered-gateway) | developers and other services | your API, behind the gateway | UnitySVC, per call | $0.001 a request |
-| [T3 Per-customer gateway](#t3-per-customer-gateway) | developers and other services, enrolled per setting | your API, configured per customer | UnitySVC, per call | $0.001 a request |
+| [T2 Metered gateway](#t2-metered-gateway) | HOAs, cities and their developers | your API, behind the gateway | UnitySVC, per call | $0.001 a request |
+| [T3 Per-customer gateway](#t3-per-customer-gateway) | HOAs, cities and their developers, enrolled per setting | your API, configured per customer | UnitySVC, per call | $0.001 a request |
 | [T4 Hosted app](#t4-hosted-app) | catalog, then enroll | UnitySVC runs your container | UnitySVC, per minute | compute plus 20% |
 | [T5 App using Me services](#t5-app-using-me-services) | catalog, then enroll and approve | your server or their device | free, or you directly | free |
 | [T6 Paid app](#t6-paid-app) | same as T5 | same as T5 | you, through `bill` | $0.01 an alert |
@@ -78,7 +80,7 @@ The T6 and T7 demos charge real money, although the schedule is not real.
 
 ### T2 Metered gateway
 
-**Gain customers.** For this app, a resident has no reason to call an API: they want a reminder, not JSON. The customer here is a developer or a service that needs pickup days inside something else, such as an HOA portal that shows each household its next pickup next to the dues and the maintenance requests. You are not trying to win the portal's residents. You are the part of the portal that nobody else wants to build, and a catalog full of developers is how they find you.
+**Gain customers.** For this app, a resident has no reason to call an API: they want a reminder, not JSON. The customer here is an HOA or a city, or the developer who builds for them, who needs pickup days inside something else: an HOA portal that shows each household its next pickup next to the dues and the maintenance requests, or a city website or request app. You are not trying to win their residents. You are the part of their system that nobody wants to build and keep current, and a catalog full of developers is how they find you.
 
 **Provide the service.** Run your API as it is. The gateway sits in front: it authenticates each caller with their own UnitySVC key, routes the call to your server with your key, and never shows them your key. The portal calls:
 
@@ -87,7 +89,7 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" \
   "https://api.svcpass.com/demo/trash-pickup-days?zip=78701"
 ```
 
-**Charge.** Per call, metered by the gateway and billed to the caller's wallet. The portal pays you for the days it shows, and decides itself whether to charge its residents, include it in dues or absorb it.
+**Charge.** Per call, metered by the gateway and billed to the caller's wallet. The HOA or city pays you for the days it shows, and decides itself whether to charge its residents, include it in dues or taxes, or absorb it.
 
 **Trade-off.** No keys, sign-up or billing to build, and a customer can try it in a minute. You run the server and its capacity, and the service is the same for every caller.
 
@@ -95,9 +97,9 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" \
 
 ### T3 Per-customer gateway
 
-**Gain customers.** The same developers and services as T2, now with a setting of their own. A portal for one community enrolls once with that community's zip code. A portal that serves ten communities enrolls ten times.
+**Gain customers.** The same HOAs, cities and developers as T2, now with a setting of their own. An HOA portal enrolls once with its community's zip code. A city that covers ten zip codes enrolls ten times.
 
-**Provide the service.** The same server as T2. The gateway keeps each enrollment's setting and fills it into the address of your server, so the portal never repeats it in each call:
+**Provide the service.** The same server as T2. The gateway keeps each enrollment's setting and fills it into the address of your server, so the caller never repeats it in each call:
 
 ```bash
 curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CODE>"
@@ -111,13 +113,13 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CO
 
 ### T4 Hosted app
 
-**Gain customers.** A resident finds the app in the catalog and enrolls. They are your customer directly, with no site of yours in the way.
+**Gain customers.** A resident, an HOA or a city finds the app in the catalog and enrolls. Each is your customer directly, with no site of yours in the way.
 
-**Provide the service.** UnitySVC runs a private copy of your container for each enrollment, at its own address. Ours reminds them by notification without being asked, with their zip code and a key limited to what they approved: sending them notifications, and storage to remember what was already sent. You run no servers.
+**Provide the service.** You provide a container with all of your business logic, and UnitySVC runs a private copy of it for each enrollment, at its own address. You keep no infrastructure for hosting the API or the app. Ours reminds the customer by notification without being asked, with their zip code and a key limited to what they approved: sending them notifications, and storage to remember what was already sent.
 
 **Charge.** UnitySVC bills the running time by the minute, at compute cost plus your margin, and you receive your share. The customer stops paying by stopping the instance.
 
-**Trade-off.** Each customer's data and instance are separate, but you package the app as a container, and it has to be worth keeping on.
+**Trade-off.** Unlike T2 and T3, you run no server at all, and each customer's data and instance are separate. You package the app as a container, and it has to be worth keeping on.
 
 **To build it.** Publish a container image and a short Compose file as a [container service](?topic=container-service), name a size such as `nano`, and list the [customer grants](?topic=customer-grants) the app uses. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-box) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t4-container)
 
@@ -171,7 +173,7 @@ The spec has two channels, one open and one that customers enroll in. Other sell
 
 - You only want to be found: **T1**.
 - You have an API: **T2**, or **T3** if each customer has settings.
-- You have software that can run per customer: **T4**.
+- You have software that can run per customer and you don't want to keep servers for it: **T4**.
 - You have an app that does things for people: **T5**, or **T6** to charge for it.
 - You do the work yourself: **T7**.
 
