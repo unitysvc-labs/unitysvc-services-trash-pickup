@@ -54,6 +54,12 @@ manual only because T6 and T7 charge real money.
 Each offering is tagged `feature:demo`, so the platform's Demo group collects the services and
 keeps them out of the other groups.
 
+## Demo host
+
+The specs point at `demo.unitysvc.dev`, run by
+[`unitysvc/unitysvc-dev`](https://github.com/unitysvc/unitysvc-dev) from the images that the
+`publish demo images` workflow builds from `apps/` (T4 is published separately).
+
 ## Tutorial
 
 [Seven ways to bring your app to customers on UnitySVC](tutorials/seven-ways-trash-pickup-days/content.md)
