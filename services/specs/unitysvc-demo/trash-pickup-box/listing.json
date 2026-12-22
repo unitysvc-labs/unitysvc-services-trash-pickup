@@ -16,7 +16,7 @@
     "base": {
       "type": "base_cost"
     },
-    "description": "Cost + 20% | compute, billed by the minute while running (demo)",
+    "description": "$3.60 / month | if run nonstop; billed by the minute while running (demo)",
     "factor": "1.2",
     "type": "multiply"
   },
