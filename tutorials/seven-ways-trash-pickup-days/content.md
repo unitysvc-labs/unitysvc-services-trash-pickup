@@ -8,7 +8,7 @@ Our example: you are **WM**, a waste management company, and you want to tell pe
 
 ## Why charging is the hard part
 
-![On your own, card sign-ups and fixed fees make a one-cent charge lose money. With UnitySVC, one prepaid wallet serves every seller, so a one-cent charge works.](images/money.svg)
+![On your own, card sign-ups and fixed fees make a one-cent charge lose money. With UnitySVC, each customer has one prepaid wallet for every seller, you collect from all of them, and a one-cent charge works.](images/money.svg)
 
 A pickup alert is worth about a cent. On your own, few residents will register a card for it, and the fixed fee on each card payment is far more than the cent. You would have to bundle enough services to charge $10 or more a month, which is hard. A UnitySVC [wallet](?topic=wallet) is set up once and shared by every seller, so **you can charge a customer one cent and still be profitable**.
 

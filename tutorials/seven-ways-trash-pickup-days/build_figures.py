@@ -111,6 +111,10 @@ def card(x, y, w, h, *lines):
     return out
 
 
+def small(art, x, y, scale):
+    return f'<g transform="translate({x} {y}) scale({scale}) translate({-x} {-y})">{art}</g>'
+
+
 def money():
     out = rect(20, 20, 370, 340, "white", LINE) + rect(410, 20, 370, 340, "#f7efdf", "#bb8d45", dash="6 7")
     out += text(205, 56, "On your own", 22, TEXT, 700)
@@ -121,12 +125,19 @@ def money():
     out += text(205, 292, "A fixed fee on every charge", 17)
     out += text(205, 330, "A 1¢ charge loses money", 19, COPPER, 700)
     out += text(595, 56, "With UnitySVC", 22, TEXT, 700)
-    out += person(465, 100, BLUE) + icon("wallet", 565, 135, 1.5)
-    out += flow("M508 162H555", money=True) + flow("M632 162H690", money=True)
+    # Two customers stand for many: dots and dashed lines are the ones left out.
+    for top, y in ((76, 112), (190, 226)):
+        out += small(person(455, top, BLUE), 455, top, 0.65) + icon("wallet", 530, y - 18)
+        out += flow(f"M486 {y}H522", money=True)
+    out += flow("M574 112C625 112 630 162 682 166", money=True)
+    out += flow("M574 226C625 226 630 182 682 178", money=True)
+    out += flow("M574 172H682", money=True, dashed=True)
+    for x in (455, 549):
+        out += "".join(f'<circle cx="{x}" cy="{cy}" r="3.5" fill="{MUTED}"/>' for cy in (160, 172, 184))
     out += text(725, 152, "You", 19, TEXT, 700) + icon("truck", 701, 165)
-    out += text(595, 262, "One card, one prepaid wallet", 17)
-    out += text(595, 292, "Shared by every seller", 17)
-    out += text(595, 330, "A 1¢ charge works", 19, COPPER, 700)
+    out += text(595, 292, "One card and wallet per customer", 17)
+    out += text(595, 317, "Shared by every seller", 17)
+    out += text(595, 346, "A 1¢ charge works", 19, COPPER, 700)
     return out
 
 
@@ -201,7 +212,7 @@ def t7():
 
 
 FIGURES = {
-    "money": (money, "Small charges", "On your own, card sign-ups and fixed fees make a one-cent charge lose money. With UnitySVC, customers keep one prepaid wallet for every seller, so a one-cent charge works."),
+    "money": (money, "Small charges", "On your own, card sign-ups and fixed fees make a one-cent charge lose money. With UnitySVC, each of many customers keeps one prepaid wallet for every seller, you collect from all of them, and a one-cent charge works."),
     "t1": (t1, "T1 Listing only", "A resident finds WM in the UnitySVC catalog, visits WM's website and pays WM directly."),
     "t2": (t2, "T2 Metered gateway", "An HOA portal and a city website call WM's API through the UnitySVC gateway, which meters each call and pays WM."),
     "t3": (t3, "T3 Per-customer gateway", "The HOA and the city each enroll once with a zip code and get their own address. The gateway adds the zip code when calling WM."),
