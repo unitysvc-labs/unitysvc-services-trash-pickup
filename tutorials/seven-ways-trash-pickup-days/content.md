@@ -132,3 +132,5 @@ usvc seller specs validate services
 ```
 
 The [seller documentation](?topic=seller) covers uploading and publishing.
+
+If you have any questions about listing a service or using any UnitySVC feature, join the discussion on our [Discord server](/support#discord). For a private discussion, sign in, or register as a seller, and share your thoughts with us in your account's [help desk room](/support#helpdesk). The [support page](/support) has the details.
