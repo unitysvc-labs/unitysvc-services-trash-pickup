@@ -6,7 +6,7 @@
   "details": {
     "links": {
       "Documentation": "https://github.com/unitysvc-labs/unitysvc-services-trash-pickup",
-      "homepage": "https://demo.unitysvc.com/trash-pickup-days"
+      "homepage": "https://demo.unitysvc.dev/trash-pickup-days"
     }
   },
   "name": "trash-pickup-web",

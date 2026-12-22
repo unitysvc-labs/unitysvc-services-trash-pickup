@@ -8,7 +8,7 @@
   "details": {
     "links": {
       "Documentation": "https://github.com/unitysvc-labs/unitysvc-services-trash-pickup",
-      "homepage": "https://demo.unitysvc.com/trash-pickup-all"
+      "homepage": "https://demo.unitysvc.dev/trash-pickup-all"
     }
   },
   "name": "trash-pickup-all",
@@ -26,7 +26,7 @@
     "api": {
       "access_method": "http",
       "api_key": "${ secrets.TRASH_API_KEY }",
-      "base_url": "https://demo.unitysvc.com/trash-pickup-all/api/days"
+      "base_url": "https://demo.unitysvc.dev/trash-pickup-all/api/days"
     },
     "resident": {
       "customer_access_requests": [
