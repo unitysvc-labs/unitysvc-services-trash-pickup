@@ -1,0 +1,10 @@
+{
+  "display_name": "Trash Pickup Days: Your Own Reminder (T4 demo)",
+  "instance_spec_warnings": [
+    "upstream_access_config.default: services.reminder.volumes[0]: volume 'data' at /data is persisted: its files are restored before the service starts and copied back while it runs and when it stops, so they outlive the instance. Nothing is deleted from storage; empty files, symlinks and files over 1 GiB are not stored; a crash can lose the last 30 seconds of writes"
+  ],
+  "name": "unitysvc-demo/trash-pickup-box",
+  "service_id": "019f2764-2882-4ee7-997d-bd8684b7a4e2",
+  "status": "created",
+  "time_created": "2026-12-22T17:56:39.684650Z"
+}
