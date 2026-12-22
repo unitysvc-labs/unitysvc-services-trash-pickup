@@ -68,6 +68,8 @@ The T6 and T7 demos charge real money, although the schedule is not real.
 
 ### T1 Listing only
 
+You build a website with a form. Residents visit it, enter their zip code and see the schedule. UnitySVC only lists your site, so that people can find it.
+
 **Gain customers.** Residents find the listing in the catalog and click through to your website. Nothing changes about how you sign people up.
 
 **Provide the service.** On your own site, as before.
@@ -79,6 +81,8 @@ The T6 and T7 demos charge real money, although the schedule is not real.
 **To build it.** Write an [external listing](?topic=external-service) with `details.links.homepage` and no upstream channel, no interfaces and no price. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-web) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t1-website)
 
 ### T2 Metered gateway
+
+You run an API that takes a zip code and returns the next pickup dates. UnitySVC puts its gateway in front of it, and other software, such as an HOA portal or a city website, calls it.
 
 **Gain customers.** For this app, a resident has no reason to call an API: they want a reminder, not JSON. The customer here is an HOA or a city, or the developer who builds for them, who needs pickup days inside something else: an HOA portal that shows each household its next pickup next to the dues and the maintenance requests, or a city website or request app. You are not trying to win their residents. You are the part of their system that nobody wants to build and keep current, and a catalog full of developers is how they find you.
 
@@ -97,6 +101,8 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" \
 
 ### T3 Per-customer gateway
 
+The same API, but each customer sets their zip code once and gets an address of their own that returns their dates.
+
 **Gain customers.** The same HOAs, cities and developers as T2, now with a setting of their own. An HOA portal enrolls once with its community's zip code. A city that covers ten zip codes enrolls ten times.
 
 **Provide the service.** The same server as T2. The gateway keeps each enrollment's setting and fills it into the address of your server, so the caller never repeats it in each call:
@@ -113,6 +119,8 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CO
 
 ### T4 Hosted app
 
+You package the whole service, the schedule lookup and the reminders, as a container. UnitySVC runs a private copy of it for each customer who enrolls.
+
 **Gain customers.** A resident, an HOA or a city finds the app in the catalog and enrolls. Each is your customer directly, with no site of yours in the way.
 
 **Provide the service.** You provide a container with all of your business logic, and UnitySVC runs a private copy of it for each enrollment, at its own address. You keep no infrastructure for hosting the API or the app. Ours reminds the customer by notification without being asked, with their zip code and a key limited to what they approved: sending them notifications, and storage to remember what was already sent.
@@ -124,6 +132,8 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CO
 **To build it.** Publish a container image and a short Compose file as a [container service](?topic=container-service), name a size such as `nano`, and list the [customer grants](?topic=customer-grants) the app uses. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-box) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t4-container)
 
 ### T5 App using Me services
+
+You run an app that watches the schedule and notifies each resident the day before pickup, through the resident's own notification channels.
 
 **Gain customers.** Residents find the app in the catalog and enroll. They can also run it themselves, since it can be open source.
 
@@ -137,6 +147,8 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CO
 
 ### T6 Paid app
 
+The T5 app, now charging a cent for each alert it sends.
+
 **Gain customers.** The same as T5, plus the resident approves your app billing them, with a limit, when they enroll. The price and the limit are visible before they agree.
 
 **Provide the service.** The same app. It sends the alert first and charges after, so nobody pays for an alert that was not sent.
@@ -148,6 +160,8 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CO
 **To build it.** Compared to T5, register the app and yourself as a seller with a listing price, and list `service:bill` in the [customer grants](?topic=customer-grants). Send each charge with an idempotency key, here the enrollment and the pickup date, so a retry cannot charge twice. [Demo spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-alerts-paid) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t6-paid-alerts)
 
 ### T7 Human service
+
+Each resident gets a private room to ask about pickup. A person answers there, or, in our demo, a program.
 
 **Gain customers.** Residents find the service in the catalog and enroll. Each enrollment gets a private [room](?topic=chat-rooms) with you, and the enrollment is the relationship.
 
