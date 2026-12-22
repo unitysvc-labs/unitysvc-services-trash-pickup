@@ -1,5 +1,9 @@
 """Draw the tutorial's cartoons into images/. Run: python build_figures.py
 
+This also writes images/cover.svg. The post's banner is images/cover.png, a
+1200x630 screenshot of it: after changing the cover, take it again (the command
+is printed at the end of a run).
+
 The people and colors follow the figures in the UnitySVC seller documentation.
 Every cartoon uses the same cast: WM (green), the resident (blue), the HOA, the
 city and UnitySVC (dashed box). Dark arrows carry the service, copper arrows
@@ -223,17 +227,31 @@ FIGURES = {
 }
 
 
-def svg(scene, title, alt):
+def cover():
+    """The post's banner: the title over the cast, larger than in the article."""
+    out = f'<rect width="1200" height="630" fill="{BG}"/>'
+    out += text(600, 82, "Seven ways to bring your app", 54, TEXT, 700)
+    out += text(600, 146, "to customers on UnitySVC", 54, COPPER, 700)
+    scene = org("houses", 20, 0, "HOA", "for its homes") + resident(95, 150)
+    scene += hub(262, 55, 236, 170, "Finds customers", "Delivers your service", "Collects payment")
+    scene += wm(cx=690, top=82)
+    scene += flow("M180 55C225 55 215 105 252 105") + flow("M145 200C200 200 215 178 252 178")
+    scene += flow("M628 108H510") + text(569, 96, "your app", 18, TEXT, 600)
+    scene += flow("M506 180H624", money=True) + text(567, 207, "you get paid", 18, COPPER, 700)
+    return out + f'<g transform="translate(66 176) scale(1.42)">{scene}</g>'
+
+
+def svg(scene, title, alt, width=800, height=380):
     markers = "".join(
         f'<marker id="{name}" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">'
         f'<path d="M2 2L10 6L2 10" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round"/></marker>'
         for name, color in (("service", INK), ("money", COPPER))
     )
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" role="img">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">'
         f"<title>{escape(title)}</title><desc>{escape(alt)}</desc>"
         f"<defs><style>text{{font-family:InterTight,Inter,Arial,sans-serif}}</style>{markers}</defs>"
-        f"{rect(1, 1, 798, 378, BG, LINE, 20, 1.5)}{scene()}</svg>\n"
+        f"{rect(1, 1, width - 2, height - 2, BG, LINE, 20, 1.5) if scene is not cover else ''}{scene()}</svg>\n"
     )
 
 
@@ -241,4 +259,11 @@ if __name__ == "__main__":
     DEST.mkdir(exist_ok=True)
     for name, (scene, title, alt) in FIGURES.items():
         (DEST / f"{name}.svg").write_text(svg(scene, title, alt), encoding="utf-8")
-    print(f"Wrote {len(FIGURES)} figures to {DEST}")
+    art = svg(cover, "Seven ways to bring your app to customers on UnitySVC",
+              "An HOA and a resident reach a waste management company through UnitySVC, which collects payment for it.",
+              1200, 630)
+    (DEST / "cover.svg").write_text(art, encoding="utf-8")
+    print(f"Wrote {len(FIGURES)} figures and cover.svg to {DEST}")
+    # A headless window is smaller than --window-size, so shoot larger and crop to 1200x630.
+    print("Banner: chrome --headless=new --window-size=1300,850 --screenshot=shot.png <path to images/cover.svg>,")
+    print("then crop shot.png to 1200x630 from the top left and save it as images/cover.png")
