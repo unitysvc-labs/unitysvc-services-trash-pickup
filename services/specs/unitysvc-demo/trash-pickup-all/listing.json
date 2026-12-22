@@ -36,18 +36,18 @@
   "list_price": {
     "channels": {
       "api": {
-        "description": "$0.001 per request (demo)",
+        "description": "$0.001 / request | demo",
         "price": "0.001",
         "type": "constant"
       },
       "resident": {
-        "description": "per answer in chat (demo, real charge); alerts are free",
+        "description": "$0.01 / answer | in chat, real charge; alerts are free (demo)",
         "price": "0.01",
         "type": "step"
       }
     },
     "default": "api",
-    "description": "API $0.001 per request; answers in chat $0.01 each; website and alerts free",
+    "description": "Free - $0.01 | API $0.001 per request, chat answer $0.01, website and alerts free (demo)",
     "type": "channel"
   },
   "name": "unitysvc-demo/trash-pickup-all",

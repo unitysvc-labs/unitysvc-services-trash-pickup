@@ -19,7 +19,7 @@
     }
   },
   "list_price": {
-    "description": "per alert (demo, real charge)",
+    "description": "$0.01 / alert | real charge (demo)",
     "price": "0.01",
     "type": "step"
   },
