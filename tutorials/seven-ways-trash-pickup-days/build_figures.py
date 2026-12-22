@@ -228,17 +228,15 @@ FIGURES = {
 
 
 def cover():
-    """The post's banner: the title over the cast, larger than in the article."""
+    """The post's banner: the cast, larger than in the article. No title: the page shows it."""
     out = f'<rect width="1200" height="630" fill="{BG}"/>'
-    out += text(600, 82, "Seven ways to bring your app", 54, TEXT, 700)
-    out += text(600, 146, "to customers on UnitySVC", 54, COPPER, 700)
     scene = org("houses", 20, 0, "HOA", "for its homes") + resident(95, 150)
     scene += hub(262, 55, 236, 170, "Finds customers", "Delivers your service", "Collects payment")
     scene += wm(cx=690, top=82)
     scene += flow("M180 55C225 55 215 105 252 105") + flow("M145 200C200 200 215 178 252 178")
     scene += flow("M628 108H510") + text(569, 96, "your app", 18, TEXT, 600)
     scene += flow("M506 180H624", money=True) + text(567, 207, "you get paid", 18, COPPER, 700)
-    return out + f'<g transform="translate(66 176) scale(1.42)">{scene}</g>'
+    return out + f'<g transform="translate(50 94) scale(1.4)">{scene}</g>'
 
 
 def svg(scene, title, alt, width=800, height=380):
