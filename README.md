@@ -48,8 +48,12 @@ manual only because T6 and T7 charge real money.
 
 | Workflow | Secrets it needs |
 |---|---|
-| `upload-to-staging` | `UNITYSVC_SELLER_STAGING_API_KEY`, `UNITYSVC_SELLER_STAGING_API_URL`, `TRASH_API_KEY` |
-| `upload-to-production` | `UNITYSVC_SELLER_PRODUCTION_API_KEY`, `UNITYSVC_SELLER_PRODUCTION_API_URL`, `TRASH_API_KEY` |
+| `upload-to-staging` | `UNITYSVC_SELLER_STAGING_API_KEY`, `UNITYSVC_SELLER_STAGING_API_URL` |
+| `upload-to-production` | `UNITYSVC_SELLER_PRODUCTION_API_KEY`, `UNITYSVC_SELLER_PRODUCTION_API_URL` |
+
+`TRASH_API_KEY`, the key the gateway sends to the demo API, is set from
+[`services/seller.secrets.txt`](services/seller.secrets.txt). It holds a public demo key; start
+the API server with the same value, or set a GitHub secret of that name to use a private one.
 
 Each offering is tagged `feature:demo`, so the platform's Demo group collects the services and
 keeps them out of the other groups.
