@@ -1,0 +1,40 @@
+name: Upload Tutorial to Production
+
+# Manual: run it from the Actions tab. Uploads the blog post in tutorials/ with
+# the seller's production key. Uploading never publishes: a new post is a draft,
+# and changes to a published post are a draft revision. UnitySVC staff publish
+# a submitted post.
+#
+# Needs the same repository (or organization) secrets as the production upload:
+#   UNITYSVC_SELLER_PRODUCTION_API_KEY, UNITYSVC_SELLER_PRODUCTION_API_URL
+
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: "Also submit the post for publishing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      POST: tutorials/seven-ways-trash-pickup-days
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "unitysvc-sellers>=0.3.32"
+      - name: Validate
+        run: usvc_seller blogs validate -d "$POST"
+      - name: Upload
+        env:
+          UNITYSVC_SELLER_API_KEY: ${{ secrets.UNITYSVC_SELLER_PRODUCTION_API_KEY }}
+          UNITYSVC_SELLER_API_URL: ${{ secrets.UNITYSVC_SELLER_PRODUCTION_API_URL }}
+          SUBMIT: ${{ inputs.submit }}
+        run: usvc_seller blogs upload -d "$POST" $( [ "$SUBMIT" = "true" ] && echo --submit )

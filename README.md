@@ -80,6 +80,9 @@ usvc seller blogs upload -d tutorials/seven-ways-trash-pickup-days
 
 Add `--submit` to the upload command to send it for review in the same step.
 
+To upload it to production, run the **Upload Tutorial to Production** workflow from the Actions
+tab. It uses the production seller key, and submits the post only if you tick `submit`.
+
 ## Make it yours
 
 Replace `pickup_days` in your app's `schedule.py` with a lookup in your own route
