@@ -7,7 +7,9 @@ name: Upload Data to Production
 #
 # Needs these repository (or organization) secrets:
 #   UNITYSVC_SELLER_PRODUCTION_API_KEY, UNITYSVC_SELLER_PRODUCTION_API_URL
-#   TRASH_API_KEY   the key the T2 service sends to the demo upstream
+#
+# TRASH_API_KEY, the key sent to the demo API, comes from services/seller.secrets.txt.
+# A GitHub secret of the same name overrides it.
 
 on:
   workflow_dispatch:
