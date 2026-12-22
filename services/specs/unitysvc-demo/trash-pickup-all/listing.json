@@ -1,0 +1,67 @@
+{
+  "audience": [
+    "Sellers learning how to publish on UnitySVC",
+    "Demo only: the pickup schedule is fictional",
+    "Households: free alerts, and $0.01 for each question answered in chat",
+    "Developers calling the API; each request costs $0.001"
+  ],
+  "currency": "USD",
+  "display_name": "Trash Pickup Days: All Together (demo)",
+  "documents": {
+    "API connectivity test": {
+      "$doc_preset": "api_connectivity",
+      "meta": {
+        "channels": [
+          "api"
+        ]
+      }
+    },
+    "Getting started": {
+      "category": "getting_started",
+      "file_path": "getting-started.md.j2",
+      "is_public": true,
+      "mime_type": "markdown"
+    },
+    "Resident connectivity test": {
+      "category": "connectivity_test",
+      "file_path": "connectivity.py",
+      "meta": {
+        "channels": [
+          "resident"
+        ]
+      },
+      "mime_type": "python"
+    }
+  },
+  "list_price": {
+    "channels": {
+      "api": {
+        "description": "$0.001 per request (demo)",
+        "price": "0.001",
+        "type": "constant"
+      },
+      "resident": {
+        "description": "per answer in chat (demo, real charge); alerts are free",
+        "price": "0.01",
+        "type": "step"
+      }
+    },
+    "default": "api",
+    "description": "API $0.001 per request; answers in chat $0.01 each; website and alerts free",
+    "type": "channel"
+  },
+  "name": "unitysvc-demo/trash-pickup-all",
+  "service_options": {
+    "enrollment": {
+      "limit_per_customer": 1
+    }
+  },
+  "status": "ready",
+  "time_created": "2026-12-19T00:00:00Z",
+  "user_access_interfaces": {
+    "default": {
+      "access_method": "http",
+      "base_url": "${API_GATEWAY_BASE_URL}/demo/trash-pickup-all"
+    }
+  }
+}

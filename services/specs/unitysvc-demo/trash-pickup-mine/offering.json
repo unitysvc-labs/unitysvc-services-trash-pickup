@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "trash-pickup-lookup | Call your own endpoint, set up with your zip code, and get the next trash and recycling dates. Demo schedule, not real pickup data."
+  ],
+  "description": "Your own endpoint that returns the next trash and recycling dates for your zip code.\n\nYou give the zip code once, when enrolling, and the gateway adds it to each call to the seller's server. Each request costs $0.001. The schedule is fictional demo data.\n\nTo use it, enroll with your zip code and call your enrollment's address, /e/<CODE>, with your UnitySVC API key.",
+  "name": "trash-pickup-mine",
+  "payout_price": {
+    "percentage": "80",
+    "type": "revenue_share"
+  },
+  "status": "ready",
+  "summary": "T3 example: your own endpoint for your zip code, charged per request.",
+  "tags": [
+    "feature:demo"
+  ],
+  "time_created": "2026-12-19T00:00:00Z",
+  "upstream_access_config": {
+    "default": {
+      "access_method": "http",
+      "api_key": "${ secrets.TRASH_API_KEY }",
+      "base_url": "https://demo.unitysvc.com/api/days/{{ params.zip }}",
+      "params": {
+        "schema": {
+          "properties": {
+            "zip": {
+              "pattern": "^[0-9]{5}$",
+              "title": "Zip code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "zip"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "zip": "78701"
+        }
+      }
+    }
+  }
+}

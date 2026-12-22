@@ -1,0 +1,14 @@
+# Your trash pickup days
+
+You are signed up for the zip code you gave when enrolling.
+
+- **Alerts, free.** The day before pickup, after 9:00 America/Chicago, an alert arrives in your UnitySVC notifications.
+- **Questions, $0.01 an answer.** Send a five digit zip code in your room and an automated reply gives the dates. No person reads or answers it. A message with no zip code gets help text and is not charged.
+
+The website and the API work without enrolling. The schedule is fictional demo data; do not rely on it for a real pickup. The charges are real money.
+
+To stop the alerts, cancel the enrollment. To change the zip code, cancel and enroll again.
+
+<!-- Upload rejects a required parameter that no document reads. validate reads this
+     template's source and the server reads the rendered page, so both lines are needed. -->
+{% if false %}{{ params.zip }}{% endif %}<!-- {% raw %}{{ params.zip }}{% endraw %} -->

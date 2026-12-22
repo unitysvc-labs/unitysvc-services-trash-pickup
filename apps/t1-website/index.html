@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trash pickup days (demo)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+  input, button { font: inherit; padding: .5rem .75rem; }
+  input { width: 9ch; }
+  .notice { border: 1px solid #b8860b; border-radius: .5rem; padding: .75rem 1rem; }
+  dt { font-weight: 600; margin-top: .75rem; }
+  dd { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Trash pickup days</h1>
+<p class="notice">Demo data: this schedule is fictional. Do not rely on it for a real pickup.</p>
+<form id="form">
+  <label for="zip">Zip code</label>
+  <input id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="postal-code">
+  <button>Show days</button>
+</form>
+<div id="result" role="status"></div>
+<script>
+const result = document.getElementById("result");
+const nice = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"});
+document.getElementById("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  result.textContent = "Looking up…";
+  try {
+    const zip = encodeURIComponent(document.getElementById("zip").value);
+    const response = await fetch("/trash-pickup-days/days?zip=" + zip);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail);
+    const list = document.createElement("dl");
+    for (const [label, key] of [["Next trash pickup", "trash"], ["Next recycling pickup", "recycling"]]) {
+      const term = document.createElement("dt");
+      const value = document.createElement("dd");
+      term.textContent = label;
+      value.textContent = nice(body[key].next) + " (every " + body[key].every + ")";
+      list.append(term, value);
+    }
+    result.replaceChildren(list);
+  } catch (error) {
+    result.textContent = error.message || "The lookup failed. Try again.";
+  }
+});
+</script>
+</body>
+</html>

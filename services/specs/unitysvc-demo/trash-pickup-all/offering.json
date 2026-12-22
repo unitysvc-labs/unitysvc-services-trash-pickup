@@ -1,0 +1,82 @@
+{
+  "capabilities": [
+    "trash-pickup-lookup | Look up the next trash and recycling dates on the website or through the API. Demo schedule, not real pickup data.",
+    "trash-pickup-reminder | Enrolled with a zip code, get an alert the day before pickup. Demo schedule, not real pickup data.",
+    "trash-pickup-help | Enrolled, ask in your room with a zip code and an automated reply gives the dates. No person answers."
+  ],
+  "description": "Trash and recycling days: a website, an API, alerts and a room to ask in.\n\nThe website is free and the API costs $0.001 a request. Enroll with your zip code to get a free alert the day before pickup and a private room, where each answered question costs $0.01. No person reads or answers your messages. The schedule is fictional demo data, and the charges are real money.\n\nTo use it, open the homepage, call the service address with ?zip= and your UnitySVC API key, or enroll and approve the access it asks for.",
+  "details": {
+    "links": {
+      "Documentation": "https://github.com/unitysvc-labs/unitysvc-services-trash-pickup",
+      "homepage": "https://demo.unitysvc.com/trash-pickup-all"
+    }
+  },
+  "name": "trash-pickup-all",
+  "payout_price": {
+    "percentage": "80",
+    "type": "revenue_share"
+  },
+  "status": "ready",
+  "summary": "Website, API, alerts and a support room for trash pickup days, in one service.",
+  "tags": [
+    "feature:demo"
+  ],
+  "time_created": "2026-12-19T00:00:00Z",
+  "upstream_access_config": {
+    "api": {
+      "access_method": "http",
+      "api_key": "${ secrets.TRASH_API_KEY }",
+      "base_url": "https://demo.unitysvc.com/trash-pickup-all/api/days"
+    },
+    "resident": {
+      "customer_access_requests": [
+        {
+          "justification": "Sends you the alert the day before pickup.",
+          "object": "service:notify",
+          "permissions": [
+            "invoke"
+          ],
+          "required": true
+        },
+        {
+          "justification": "A private room where you ask and the automated reply answers.",
+          "object": "resource:room",
+          "options": "kind=support",
+          "permissions": [
+            "join",
+            "read",
+            "post"
+          ],
+          "required": true
+        },
+        {
+          "justification": "Charges $0.01 for each answered question, one at a time.",
+          "object": "service:bill",
+          "options": "max_units_per_charge=1",
+          "permissions": [
+            "charge"
+          ],
+          "required": true
+        }
+      ],
+      "params": {
+        "schema": {
+          "properties": {
+            "zip": {
+              "pattern": "^[0-9]{5}$",
+              "title": "Zip code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "zip"
+          ],
+          "type": "object"
+        },
+        "testing_defaults": {
+          "zip": "78701"
+        }
+      }
+    }
+  }
+}

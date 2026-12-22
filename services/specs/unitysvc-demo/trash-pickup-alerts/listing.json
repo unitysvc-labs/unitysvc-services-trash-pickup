@@ -1,0 +1,24 @@
+{
+  "audience": [
+    "Sellers learning how to publish on UnitySVC",
+    "Demo only: the pickup schedule is fictional",
+    "Households wanting a free alert the day before pickup"
+  ],
+  "display_name": "Trash Pickup Days: Free Alerts (T5 demo)",
+  "documents": {
+    "Connectivity test": {
+      "category": "connectivity_test",
+      "file_path": "connectivity.py",
+      "mime_type": "python"
+    },
+    "Getting started": {
+      "category": "getting_started",
+      "file_path": "getting-started.md.j2",
+      "is_public": true,
+      "mime_type": "markdown"
+    }
+  },
+  "name": "unitysvc-demo/trash-pickup-alerts",
+  "status": "ready",
+  "time_created": "2026-12-19T00:00:00Z"
+}
