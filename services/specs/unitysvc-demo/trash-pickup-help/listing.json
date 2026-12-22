@@ -14,7 +14,7 @@
     }
   },
   "list_price": {
-    "description": "per answer (demo, real charge)",
+    "description": "$0.01 / answer | real charge (demo)",
     "price": "0.01",
     "type": "step"
   },
