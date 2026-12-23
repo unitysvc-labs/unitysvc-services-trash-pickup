@@ -1,6 +1,6 @@
 # Seven ways to bring your app to customers on UnitySVC
 
-> **Draft.** None of the demo services is published yet, so the addresses below do not answer. The pickup schedule is fictional demo data.
+> **Try it.** Every way below is a live demo service: each section links its service page. The spec files and the apps are in the [source repository](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup). The pickup schedule is fictional demo data.
 
 Customers increasingly want small services made for them: a tool for one town, one trade or one routine. AI makes such apps much easier to build. The hard part is everything around the code: being found, letting people sign up, running it and getting paid.
 
@@ -21,7 +21,7 @@ UnitySVC handles the parts around your code: a [catalog](?topic=service) to be f
 | A website to visit | [T1 Listing](#t1-listing-only) | your site | free |
 | Dates for any zip code | [T2 Metered gateway](#t2-metered-gateway) | an API | $0.001 a request |
 | Dates for their own community | [T3 Per-customer gateway](#t3-per-customer-gateway) | the same API | $0.001 a request |
-| Private reminders | [T4 Hosted app](#t4-hosted-app) | a container | compute plus 20% |
+| Private reminders | [T4 Hosted app](#t4-hosted-app) | a container | $3.60 a month if nonstop |
 | An alert | [T5 App using Me services](#t5-app-using-me-services) | a scheduled worker | free |
 | A paid alert | [T6 Paid app](#t6-paid-app) | the worker and a billing call | $0.01 an alert |
 | An answer to a question | [T7 Human service](#t7-human-service) | a person, or a program | $0.01 an answer |
@@ -37,6 +37,8 @@ You have a website where residents enter a zip code and see the schedule. UnityS
 - **Gain customers:** residents find your listing and click through.
 - **Provide the service:** on your own site, as before.
 - **Charge:** your own checkout, with the card and fee problem above. Use this when you already sell something worth a monthly plan.
+
+**See it:** [service page](/services/unitysvc-demo/trash-pickup-web) · [demo website](https://demo.unitysvc.dev/trash-pickup-days)
 
 **To build it:** an [external listing](?topic=external-service) with a link to your site. [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-web) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t1-website)
 
@@ -55,6 +57,8 @@ curl -H "Authorization: Bearer $UNITYSVC_API_KEY" \
   "https://api.svcpass.com/demo/trash-pickup-days?zip=78701"
 ```
 
+**See it:** [service page](/services/unitysvc-demo/trash-pickup-api)
+
 **To build it:** a [metered service](?topic=metered-service) with your server's address, a [secret](?topic=secret) holding your key, and a price per request. [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-api) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t2-api)
 
 ### T3 Per-customer gateway
@@ -71,6 +75,8 @@ The same API, but each customer sets a zip code once and gets an address of its 
 curl -H "Authorization: Bearer $UNITYSVC_API_KEY" "https://api.svcpass.com/e/<CODE>"
 ```
 
+**See it:** [service page](/services/unitysvc-demo/trash-pickup-mine)
+
 **To build it:** add a `zip` [enrollment](?topic=enrollment) parameter to T2 and use `{{ params.zip }}` in your server's address. [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-mine) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t3-enrollment)
 
 ### T4 Hosted app
@@ -82,6 +88,8 @@ You package the lookup and the reminders as a container. UnitySVC runs a private
 - **Gain customers:** residents or HOAs find the app in the catalog and enroll.
 - **Provide the service:** your container holds all the business logic. You keep no servers to host it.
 - **Charge:** by the minute while the copy runs, at compute cost plus your margin.
+
+**See it:** [service page](/services/unitysvc-demo/trash-pickup-box)
 
 **To build it:** a [container service](?topic=container-service) with an image, a short Compose file, a size and the [customer grants](?topic=customer-grants) the app uses. [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-box) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t4-container)
 
@@ -95,6 +103,8 @@ You run a worker that watches the schedule and alerts each resident the day befo
 - **Provide the service:** on your server, using the resident's own channels through [Me services](?topic=me-service). You never hold their passwords.
 - **Charge:** nothing in this demo. The app can be open source, and residents can run it themselves.
 
+**See it:** [service page](/services/unitysvc-demo/trash-pickup-alerts)
+
 **To build it:** a [Me-bound channel](?topic=me-bound-service) that requests `service:notify`. [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-alerts) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t5-alerts)
 
 ### T6 Paid app
@@ -106,6 +116,8 @@ The T5 app, now charging a cent for each alert.
 - **Gain customers:** as T5. Residents see the price and set a spending limit before they approve.
 - **Provide the service:** the same worker. It sends first and charges after.
 - **Charge:** one cent from the resident's wallet. You handle no cards.
+
+**See it:** [service page](/services/unitysvc-demo/trash-pickup-alerts-paid)
 
 **To build it:** add a price and `service:bill`, and send each charge with an idempotency key so a retry cannot charge twice. A charge over the resident's limit is refused. [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-alerts-paid) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t6-paid-alerts)
 
@@ -119,13 +131,15 @@ Each resident gets a private room to ask about pickup.
 - **Provide the service:** you answer in the [room](?topic=chat-rooms). Our demo answers with a program, and a person can do the same for consulting, tutoring or review.
 - **Charge:** per answer, as in T6. Hours or deliverables work too.
 
+**See it:** [service page](/services/unitysvc-demo/trash-pickup-help)
+
 **To build it:** request `resource:room` as well as `service:bill`. [Spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-help) · [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/t7-help)
 
 ## Combine them, then start
 
-[One listing](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-all) can offer the website (T1), the API (T2), free alerts (T5) and the room (T7) together. A hosted container (T4) needs a listing of its own. T5 to T7, and any listing that uses them, are open only to trusted or partner sellers.
+[One listing](/services/unitysvc-demo/trash-pickup-all) can offer the website (T1), the API (T2), free alerts (T5) and the room (T7) together. A hosted container (T4) needs a listing of its own. See the combined [demo website](https://demo.unitysvc.dev/trash-pickup-all), [spec](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/services/specs/unitysvc-demo/trash-pickup-all) and [app](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup/tree/main/apps/trash-pickup-all). T5 to T7, and any listing that uses them, are open only to trusted or partner sellers.
 
-To start, copy the spec folder closest to your app, replace the schedule lookup with your own, and check it:
+To start, copy the spec folder closest to your app from the [repository](https://github.com/unitysvc-labs/unitysvc-services-trash-pickup), replace the schedule lookup with your own, and check it:
 
 ```bash
 usvc seller specs validate services
