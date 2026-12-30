@@ -66,22 +66,9 @@ The specs point at `demo.unitysvc.dev`, run by
 
 ## Tutorial
 
-[Seven ways to bring your app to customers on UnitySVC](tutorials/seven-ways-trash-pickup-days/content.md)
-is a draft blog post for prospective sellers about these examples. A seller uploads it as
-a draft with their own seller key, submits it for review, and UnitySVC staff publish it.
-
-```bash
-usvc seller blogs validate -d tutorials/seven-ways-trash-pickup-days
-```
-
-```bash
-usvc seller blogs upload -d tutorials/seven-ways-trash-pickup-days
-```
-
-Add `--submit` to the upload command to send it for review in the same step.
-
-To upload it to production, run the **Upload Tutorial to Production** workflow from the Actions
-tab. It uses the production seller key, and submits the post only if you tick `submit`.
+[Seven ways to bring your app to customers on UnitySVC](https://unitysvc.com/blog/seven-ways-trash-pickup-days)
+is a blog post for prospective sellers about these examples. It lives with the other seller
+tutorials in [`unitysvc-sellers/blogs`](https://github.com/unitysvc/unitysvc-sellers/tree/main/blogs).
 
 ## Make it yours
 
